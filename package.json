@@ -1,6 +1,6 @@
 {
   "name": "@yingjieweb/league-ui",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "A Vue.js component library for League of Legends",
   "keywords": [
     "vue-library",
@@ -15,12 +15,13 @@
   "author": "yingjieweb",
   "main": "dist/league-ui.umd.min.js",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/yingjieweb"
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "build:ui": "vue-cli-service build --target lib --name league-ui ./src/entry.js"
+    "build:ui": "vue-cli-service build --target lib --name league-ui ./src/entry.js",
+    "release": "node scripts/release.cjs"
   },
   "dependencies": {
     "core-js": "^3.8.3",
