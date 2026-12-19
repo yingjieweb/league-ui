@@ -1,6 +1,6 @@
 {
   "name": "@yingjieweb/league-ui",
-  "version": "0.2.10",
+  "version": "0.3.0",
   "description": "A Vue.js component library for League of Legends",
   "keywords": [
     "vue-library",
