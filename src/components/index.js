@@ -21,7 +21,7 @@ import LolCollapse from "./Collapse/LolCollapse"
 import LolCollapseItem from "./Collapse/LolCollapseItem"
 import LolCascader from "./Cascader/LolCascader"
 import LolCascaderList from "./Cascader/LolCascaderList"
-import LolHero from "./Hero/LolHero"
+import LolChampionPortrait from "./ChampionPortrait/LolChampionPortrait"
 import LolBadge from "./Badge/LolBadge"
 import LolSwitch from "./Switch/LolSwitch"
 import LolProgress from "./Progress/LolProgress"
@@ -37,7 +37,7 @@ export default {
   LolPopover,
   LolCollapse, LolCollapseItem,
   LolCascader, LolCascaderList,
-  LolHero,
+  LolChampionPortrait,
   LolBadge,
   LolSwitch,
   LolProgress

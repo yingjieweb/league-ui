@@ -44,11 +44,11 @@
 
     <section style="margin-top: 50px; margin-bottom: 200px; padding: 20px;">
       <h2>Heroes 英雄</h2>
-      <lol-hero v-for="hero in heroes" :key="hero" :hero="hero"></lol-hero>
-      <lol-hero hero="Vi" size="small"></lol-hero>
-      <lol-hero hero="Vi" size="middle"></lol-hero>
-      <lol-hero hero="Vi" size="large"></lol-hero>
-      <lol-hero hero="Vi" size="large" :is-active="true"></lol-hero>
+      <lol-champion-portrait v-for="champion in champions" :key="champion" :champion="champion"></lol-champion-portrait>
+      <lol-champion-portrait champion="Vi" size="small"></lol-champion-portrait>
+      <lol-champion-portrait champion="Vi" size="middle"></lol-champion-portrait>
+      <lol-champion-portrait champion="Vi" size="large"></lol-champion-portrait>
+      <lol-champion-portrait champion="Vi" size="large" :is-active="true"></lol-champion-portrait>
     </section>
 
     <section style="margin-top: 50px; margin-bottom: 200px; padding: 20px;">
@@ -336,7 +336,7 @@
             ]
           }]
         }],
-        heroes: ['Annie', 'Olaf', 'Galio', 'TwistedFate', 'XinZhao', 'Urgot', 'Leblanc', 'Vladimir', 'FiddleSticks', 'Kayle', 'MasterYi', 'Alistar', 'Ryze',
+        champions: ['Annie', 'Olaf', 'Galio', 'TwistedFate', 'XinZhao', 'Urgot', 'Leblanc', 'Vladimir', 'FiddleSticks', 'Kayle', 'MasterYi', 'Alistar', 'Ryze',
         'Sion', 'Sivir', 'Soraka', 'Teemo', 'Tristana', 'Warwick', 'Nunu', 'MissFortune', 'Ashe', 'Tryndamere', 'Jax', 'Morgana', 'Zilean',
         'Singed', 'Evelynn', 'Twitch', 'Karthus', 'Chogath', 'Amumu', 'Rammus', 'Anivia', 'Shaco', 'DrMundo', 'Sona', 'Kassadin', 'Irelia',
         'Janna', 'Gangplank', 'Corki', 'Karma', 'Taric', 'Veigar', 'Trundle', 'Swain', 'Caitlyn', 'Blitzcrank', 'Malphite', 'Katarina', 'Nocturne',
