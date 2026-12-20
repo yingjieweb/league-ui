@@ -1,21 +1,26 @@
 <template>
-  <div class="lol-input-wrapper" :class="wrapperClasses">
+  <div class="lol-input-wrapper" :class="wrapperClasses" :style="{ width: width + 'px' }">
+    <div class="lol-input-field">
+      <span v-if="type === 'search'" class="lol-input-search-icon" aria-hidden="true"></span>
     <input
+            v-bind="$attrs"
+            v-on="inputListeners"
             class="lol-input-inner"
-            type="text"
             :value="value"
             :disabled="disabled"
             :readonly="readonly"
             :placeholder="placeholder"
             :style="inputStyles"
             :type="type"
+            :aria-invalid="$attrs['aria-invalid'] || (hintType === 'danger' ? 'true' : null)"
             @change="$emit('change', $event.target.value)"
             @focus="$emit('focus', $event.target.value)"
             @blur="$emit('blur', $event.target.value)"
             @input="$emit('input', $event.target.value)"
     >
+    </div>
     <div class="lol-input-hint" v-if="hint">
-      <lol-icon class="lol-input-hint-icon" :name="iconName" :color="iconColor"></lol-icon>
+      <lol-icon aria-hidden="true" class="lol-input-hint-icon" :name="iconName" :color="iconColor"></lol-icon>
       <small>{{hint}}</small>
     </div>
   </div>
@@ -26,6 +31,7 @@
 
   export default {
     name: "LolInput",
+    inheritAttrs: false,
     components: {LolIcon},
     props: {
       value: {
@@ -66,27 +72,31 @@
       },
       rect: {
         type: Boolean,
-        default: false
+        default: true
       }
     },
     computed: {
+      inputListeners() {
+        const { input, change, focus, blur, ...listeners } = this.$listeners
+        return listeners
+      },
       wrapperClasses() {
         return [
-          this.hintType && `lol-input-wrapper-${this.hintType}`
+          this.hintType && `lol-input-wrapper-${this.hintType}`,
+          { 'is-disabled': this.disabled, 'is-search': this.type === 'search' }
         ]
       },
       inputStyles() {
         return {
-          width: this.width + 'px',
           borderRadius: this.rect ? '0' : '4px'
         }
       },
       iconColor() {
         const colors = {
-          info: '#909399',
-          warning: '#FFC429',
-          danger: '#DE4561',
-          success: '#33A03D'
+          info: '#7494ab',
+          warning: '#d89450',
+          danger: '#c8777e',
+          success: '#6fa991'
         }
         return colors[this.hintType]
       }
@@ -95,66 +105,92 @@
 </script>
 
 <style lang="scss" scoped>
-  $height: 32px;
-  $border-color: #999;
-  $border-color-hover: #666;
-  $border-radius: 4px;
-  $font-size: 14px;
-  $box-shadow-color: rgb(0, 0, 0, .5);
-  $--color-info: #909399;
-  $--color-warning: #FFC429;
-  $--color-danger: #DE4561;
-  $--color-success: #33A03D;
-
+  @import '../../assets/styles/league-theme';
 
   .lol-input-wrapper {
-    font-size: $font-size;
+    --lol-input-accent: #806b46;
     display: inline-flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 100%;
+    color: $league-text;
+    font-size: 14px;
+    vertical-align: middle;
+  }
 
-    > .lol-input-inner {
-      height: $height;
-      border: 1px solid $border-color;
-      border-radius: $border-radius;
-      font-size: inherit;
-      padding: 0 8px;
+  .lol-input-field { position: relative; width: 100%; }
+
+  .lol-input-inner {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--lol-input-accent);
+    background: $league-surface-deep;
+    color: $league-text;
+    color-scheme: dark;
+    font: inherit;
+    line-height: 1.4;
+    transition: border-color $league-motion;
+
+    &::placeholder { color: #96958c; opacity: 1; }
+    &:not(:disabled):hover { border-color: $league-gold; }
+    &:focus {
+      border-color: $league-gold-bright;
       outline: none;
-
-      &:hover, &:active, &:focus {
-        background: rgba(255, 255, 255, 1);
-        z-index: 1;
-      }
-
-      &[disabled] {
-        border-color: #ccc;
-        color: #ccc;
-        cursor: not-allowed;
-      }
     }
+    &:disabled {
+      border-color: #424b52;
+      color: #828b92;
+      cursor: not-allowed;
+      &::placeholder { color: #828b92; }
+    }
+    &:read-only { color: #b9b4a6; }
+  }
 
-    .lol-input-hint {
-      height: $height;
-      display: flex;
-      align-items: center;
-      padding-right: 1em;
-      &-icon { margin-left: 4px; margin-right: 4px;}
+  .is-search .lol-input-inner { padding-left: 36px; }
+  .lol-input-search-icon {
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid $league-gold;
+    border-radius: 50%;
+    pointer-events: none;
+    &::after {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 6px;
+      height: 1.5px;
+      background: $league-gold;
+      transform: rotate(45deg);
+      content: '';
     }
   }
+  .is-disabled .lol-input-search-icon { opacity: .5; }
 
-  .lol-input-wrapper-danger {
-    > .lol-input-inner { border-color: $--color-danger; }
-    & small { color: $--color-danger; }
+  .lol-input-hint {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--lol-input-accent);
+    line-height: 1.5;
+    small { font-size: 12px; }
+    &-icon { flex: none; align-self: center; }
   }
-  .lol-input-wrapper-warning {
-    > .lol-input-inner { border-color: $--color-warning; }
-    & small { color: $--color-warning; }
+  .lol-input-wrapper-danger { --lol-input-accent: #c8777e; }
+  .lol-input-wrapper-warning { --lol-input-accent: #d89450; }
+  .lol-input-wrapper-info { --lol-input-accent: #7494ab; }
+  .lol-input-wrapper-success { --lol-input-accent: #6fa991; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lol-input-inner { transition: none; }
   }
-  .lol-input-wrapper-info {
-    > .lol-input-inner { border-color: $--color-info; }
-    & small { color: $--color-info; }
-  }
-  .lol-input-wrapper-success {
-    > .lol-input-inner { border-color: $--color-success; }
-    & small { color: $--color-success; }
+  @media (forced-colors: active) {
+    .lol-input-inner:focus { outline: 2px solid Highlight; box-shadow: none; }
   }
 </style>
